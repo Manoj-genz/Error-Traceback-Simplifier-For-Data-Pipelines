@@ -1,0 +1,139 @@
+/* 🌟 General Page Styling */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* 🎨 Main Container */
+.container {
+    max-width: 800px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease-in-out;
+    margin-bottom: 30px;
+}
+
+/* 🔍 Title Styling */
+h2 {
+    font-weight: bold;
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* ✍️ Instruction Text */
+p.text-muted {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 📂 Error Log Input Box */
+textarea {
+    font-family: monospace;
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    resize: vertical;
+    transition: 0.2s;
+}
+
+/* ✨ Smooth Focus Effect */
+textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+    outline: none;
+}
+
+/* 📤 Submit Button */
+button {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px;
+    transition: 0.2s;
+    border-radius: 5px;
+}
+
+/* 🟦 Primary Button Hover */
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: scale(1.02);
+}
+
+/* 🔄 Clear Button */
+.btn-warning {
+    color: white;
+    background-color: #ff9800;
+    border: none;
+}
+
+.btn-warning:hover {
+    background-color: #e68900;
+    transform: scale(1.02);
+}
+
+/* 💡 Suggestions Button */
+.btn-secondary {
+    background-color: #6c757d;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: scale(1.02);
+}
+
+/* ⏳ Loading Spinner */
+#loading {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* 📌 Extracted Errors Section */
+.alert {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 15px;
+    border-radius: 8px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* ✅ Success Styling */
+.text-success {
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* 🎭 Fade-in Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🌍 Mobile Responsiveness */
+@media (max-width: 600px) {
+    .container {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    textarea {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

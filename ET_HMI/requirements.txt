@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+flask
+requests
+pydantic
+spacy
+gunicorn
+jinja2
+
+## Command to run Start FastAPI (Backend)(uvicorn app:app --reload)##
+## Command to run Start Flask (Frontend) (python flask_app.py)##

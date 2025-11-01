@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Traceback Simplifier</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 🌟 Header Section -->
+    <header class="bg-primary text-white text-center py-4">
+        <h1>⚡ Error Traceback Simplifier</h1>
+        <p>A smart tool to decode and simplify Python errors for better debugging!</p>
+    </header>
+
+    <div class="container mt-5">
+        <!-- ℹ️ About Section -->
+        <section class="text-center mb-4">
+            <h3>🔍 What Does This Tool Do?</h3>
+            <p class="text-muted">
+                The Error Traceback Simplifier helps developers quickly understand Python errors 
+                by breaking them down into simple, human-readable explanations. Whether you are 
+                debugging a missing file, an undefined variable, or a syntax mistake, this tool 
+                provides a structured and easy-to-follow analysis of your error logs.
+            </p>
+        </section>
+
+        <!-- ✍️ Error Input Form -->
+        <form method="POST" class="mt-4" id="errorForm">
+            <div class="mb-3">
+                <label for="log_text" class="form-label">📋 Paste Your Error Log:</label>
+                <textarea class="form-control" id="log_text" name="log_text" rows="5" placeholder="Paste your traceback here...">{{ log_text }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">🚀 Analyze</button>
+        </form>
+
+        <!-- ⏳ Loading Spinner -->
+        <div id="loading" class="text-center mt-3" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Processing...</span>
+            </div>
+            <p>Analyzing your error...</p>
+        </div>
+
+        {% if result %}
+        <hr>
+        <h3>📌 Extracted Errors</h3>
+        {% for error in result["errors"] %}
+            <div class="alert alert-info">
+                <strong>📂 File:</strong> {{ error["file"] }} (Line {{ error["line"] }})<br>
+                <strong>🔧 Function:</strong> {{ error["function"] }}<br>
+                <strong>⚠️ Error Type:</strong> {{ error["error_type"] }}<br>
+                <strong>📝 Original Message:</strong> {{ error["error_message"] }}<br>
+                <strong class="text-success">✅ Simplified Explanation:</strong> {{ error["simplified_message"] }}
+            </div>
+        {% endfor %}
+
+        <!-- Clear & Suggestion Section -->
+        <div class="text-center mt-4">
+            <button id="clearBtn" class="btn btn-warning">🔄 Clear & Enter New Log</button>
+            <button id="suggestionBtn" class="btn btn-secondary">💡 Have Suggestions?</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- 🔻 Footer Section -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p>🚀 Built to simplify debugging | &copy; 2025 Error Traceback Simplifier</p>
+        <p>📧 Contact us: <a href="mailto:support@errortracker.com" class="text-white">support@errortracker.com</a></p>
+        <p>📞 Support: <a href="tel:+1234567890" class="text-white">+1 234 567 890</a></p>
+    </footer>
+
+    <!-- Include External JavaScript File -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
